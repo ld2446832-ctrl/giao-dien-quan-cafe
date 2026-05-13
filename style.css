@@ -1,0 +1,30 @@
+body { font-family: 'Segoe UI', sans-serif; background-color: #fdf5e6; margin: 0 auto; max-width: 1000px; padding: 20px; color: #4a3728; line-height: 1.6; }
+header { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+nav ul { list-style: none; padding: 0; display: flex; justify-content: center; background: #6f4e37; border-radius: 5px; }
+nav ul li { margin: 10px 20px; }
+nav ul li a { color: white; text-decoration: none; font-weight: bold; }
+
+.menu-selection-box { background: white; border: 1px solid #d2b48c; border-radius: 8px; overflow: hidden; }
+.menu-selection-box tr:nth-child(even) { background: #faf3e0; }
+.menu-selection-box td { padding: 10px; border-bottom: 1px solid #eee; }
+.item-qty { width: 50px; padding: 5px; border: 1px solid #ccc; border-radius: 4px; }
+
+.img-container { text-align: center; margin: 20px 0; }
+.box-white { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #d2b48c; margin-bottom: 20px; }
+
+.btn-order { background: #27ae60; color: white; padding: 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%; font-size: 1.1em; }
+.btn-reset { background: #95a5a6; color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+
+#billResult { margin-top: 30px; padding: 25px; border: 3px dashed #6f4e37; background: #fff; border-radius: 10px; display: none; }
+.error-text { color: red; font-size: 0.85em; font-weight: bold; }
+
+/* Bảng hóa đơn */
+.bill-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+.bill-table th { text-align: left; border-bottom: 2px solid #6f4e37; padding: 8px; }
+.bill-table td { padding: 8px; border-bottom: 1px solid #eee; }
+
+@media print {
+    header, nav, #intro, #calculator, form, footer, .promo-banner, hr, .btn-print { display: none !important; }
+    body { background: white; }
+    #billResult { display: block !important; border: 1px solid #000; width: 100%; }
+}

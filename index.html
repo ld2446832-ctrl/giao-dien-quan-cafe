@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Linh’s Chill Corner - Trải Nghiệm Cà Phê Hoàn Hảo</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <style>
+        .promo-banner { background: #6f4e37; color: white; text-align: center; padding: 8px; font-size: 0.9em; font-weight: bold; }
+        #live-clock { font-weight: bold; color: #a0522d; text-align: right; padding: 10px; font-family: monospace; }
+        .qty-input { width: 40px; text-align: center; border: 1px solid #d2b48c; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="promo-banner">🌟 ƯU ĐÃI ĐẶC BIỆT: GIẢM GIÁ 5% KHI ĐẶT MÓN TRỰC TUYẾN 🌟</div>
+    <header>
+        <h1 style="text-align: center; color: #4a3728; letter-spacing: 3px;">LINH’S CHILL CORNER</h1>
+        <div id="live-clock"></div>
+        <nav>
+            <ul>
+                <li><a href="#intro">Giới thiệu</a></li>
+                <li><a href="#menu">Thực đơn</a></li>
+                <li><a href="#calculator">Máy tính</a></li>
+                <li><a href="#order">Đặt món</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="intro">
+            <h2>Về Góc Chill của Linh</h2>
+            <p>Khám phá <b>hương vị cà phê đích thực</b> và các món <mark>ăn vặt đặc sắc</mark>.</p>
+            <div class="img-container">
+                <img src="images/cafe.jpg" alt="Linh’s Chill Corner" width="450">
+            </div>
+        </section>
+
+        <!-- Yêu cầu 12: Máy tính nhanh -->
+        <section id="calculator">
+            <h3>Máy tính thanh toán nhanh</h3>
+            <div class="box-white">
+                Số A: <input type="number" id="numA" placeholder="0"> 
+                Số B: <input type="number" id="numB" placeholder="0">
+                Phép tính: 
+                <select id="calcOp">
+                    <option value="+">Cộng (+)</option>
+                    <option value="-">Trừ (-)</option>
+                    <option value="*">Nhân (*)</option>
+                    <option value="/">Chia (/)</option>
+                </select>
+                <button type="button" onclick="runCalculator()">Tính</button>
+                <p>Kết quả: <b id="resCalc" style="color: #d35400;">0</b></p>
+            </div>
+        </section>
+
+        <!-- Form đặt món nâng cao -->
+        <section id="order">
+            <h3>Phiếu Đặt Món Trực Tuyến</h3>
+            <form id="mainForm">
+                <label>Tên khách hàng:</label><br>
+                <input type="text" id="custName" placeholder="Nhập tên bạn...">
+                <span id="errName" class="error-text"></span><br><br>
+
+                <label><b>CHỌN MÓN VÀ NHẬP SỐ LƯỢNG:</b></label><br>
+                <div class="menu-selection-box">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr style="background: #6f4e37; color: white;">
+                            <th style="padding: 10px;">Tên món</th>
+                            <th>Giá tiền</th>
+                            <th>Số lượng</th>
+                        </tr>
+                        <!-- Nhóm Cà phê -->
+                        <tr><td>Cà phê Muối</td><td>40.000đ</td><td align="center"><input type="number" class="item-qty" data-n="Cà phê Muối" data-p="40000" value="0" min="0"></td></tr>
+                        <tr><td>Bạc xỉu dừa</td><td>45.000đ</td><td align="center"><input type="number" class="item-qty" data-n="Bạc xỉu dừa" data-p="45000" value="0" min="0"></td></tr>
+                        <!-- Nhóm Trà -->
+                        <tr><td>Trà Đào Cam Sả</td><td>45.000đ</td><td align="center"><input type="number" class="item-qty" data-n="Trà Đào Cam Sả" data-p="45000" value="0" min="0"></td></tr>
+                        <tr><td>Trà Thạch Vải</td><td>50.000đ</td><td align="center"><input type="number" class="item-qty" data-n="Trà Thạch Vải" data-p="50000" value="0" min="0"></td></tr>
+                        <!-- Nhóm Ăn vặt -->
+                        <tr><td>Khô gà lá chanh</td><td>35.000đ</td><td align="center"><input type="number" class="item-qty" data-n="Khô gà lá chanh" data-p="35000" value="0" min="0"></td></tr>
+                        <tr><td>Khoai tây chiên</td><td>40.000đ</td><td align="center"><input type="number" class="item-qty" data-n="Khoai tây chiên" data-p="40000" value="0" min="0"></td></tr>
+                    </table>
+                </div><br>
+
+                <button type="button" class="btn-order" onclick="processOrder()">XÁC NHẬN ĐẶT HÀNG</button>
+                <button type="reset" class="btn-reset">XÓA FORM</button>
+            </form>
+            
+            <div id="billResult"></div>
+        </section>
+    </main>
+    <footer><p>&copy; 2026 - Đào Ngọc Linh - MSSV: 2373404050040</p></footer>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
